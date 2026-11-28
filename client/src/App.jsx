@@ -14,6 +14,9 @@ import Notifications from "./pages/Notifications";
 import UserManagement from "./pages/UserManagement";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
+import BookDetails from "./pages/BookDetails";
+
+<Route path="/books/:id" element={<BookDetails />} />
 
 function App() {
   return (
