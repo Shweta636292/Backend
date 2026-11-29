@@ -262,6 +262,9 @@ function AddBook() {
               >
                 Cancel
               </button>
+              <button onClick={() => navigate(`/books/${book._id}`)}>
+  View Details
+</button>
 
               <button
                 type="submit"
