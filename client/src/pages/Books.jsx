@@ -12,6 +12,10 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 function Books() {
   const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState("");
+const [selectedCategory, setSelectedCategory] = useState("All");
+const [availability, setAvailability] = useState("All");
+const [sortOrder, setSortOrder] = useState("default");
 
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -130,6 +134,7 @@ function Books() {
       setDeletingId(null);
     }
   };
+  
 
   return (
     <div className="books-page">
