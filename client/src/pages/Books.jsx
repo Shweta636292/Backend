@@ -390,5 +390,26 @@ const [sortOrder, setSortOrder] = useState("default");
     </div>
   );
 }
+const filteredBooks = books
+  .filter((book) => {
+    const searchMatch =
+      book.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      book.author?.toLowerCase().includes(searchTerm.toLowerCase());
 
+    const categoryMatch =
+      selectedCategory === "All" ||
+      book.category === selectedCategory;
+
+    const availabilityMatch =
+      availability === "All" ||
+      (availability === "Available" && book.quantity > 0) ||
+      (availability === "Unavailable" && book.quantity === 0);
+
+    return searchMatch && categoryMatch && availabilityMatch;
+  })
+  .sort((a, b) => {
+    if (sortOrder === "az") return a.title.localeCompare(b.title);
+    if (sortOrder === "za") return b.title.localeCompare(a.title);
+    return 0;
+  });
 export default Books;
